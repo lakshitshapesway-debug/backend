@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Shree Omji Saraf</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div>
+                <h2 style="font-family: 'Playfair Display', 'Grance', Georgia, serif; color: #681412; margin: 0;">Shree Omji Saraf</h2>
+                <p style="font-size: 0.75rem; color: #666; margin: 0;">Admin Panel</p>
+            </div>
+            <div class="nav-user">
+                <span id="adminName"></span>
+                <button onclick="logout()" class="btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="sidebar">
+            <ul class="menu">
+                <li><a href="#" onclick="showSection('dashboard')" class="menu-item active">📊 Dashboard</a></li>
+                <li><a href="#" onclick="showSection('purchases')" class="menu-item">🛒 Purchases</a></li>
+                <li><a href="#" onclick="showSection('payments')" class="menu-item">💳 Payments</a></li>
+                <li><a href="#" onclick="showSection('deliveries')" class="menu-item">📦 Deliveries</a></li>
+                <li><a href="#" onclick="showSection('users')" class="menu-item">👥 Users</a></li>
+                <li><a href="#" onclick="showSection('kyc')" class="menu-item">✅ KYC Verification</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="section active">
+                <h2>Admin Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <div class="stat-value" id="statUsers">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <div class="stat-value" id="statRevenue">₹0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Purchases</h3>
+                        <div class="stat-value" id="statPurchases">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Orders</h3>
+                        <div class="stat-value" id="statPending">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>24K Gold Delivered</h3>
+                        <div class="stat-value" id="statGold24k">0 g</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>22K Gold Delivered</h3>
+                        <div class="stat-value" id="statGold22k">0 g</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Silver Delivered</h3>
+                        <div class="stat-value" id="statSilver">0 g</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Deliveries</h3>
+                        <div class="stat-value" id="statDeliveries">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchases Section -->
+            <div id="purchasesSection" class="section">
+                <h2>All Purchases</h2>
+                <div class="table-container">
+                    <table id="purchasesTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Purity</th>
+                                <th>Quantity (g)</th>
+                                <th>Price/Gram</th>
+                                <th>Total</th>
+                                <th>KYC</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payments Section -->
+            <div id="paymentsSection" class="section">
+                <h2>All Payments</h2>
+                <div class="table-container">
+                    <table id="paymentsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>User</th>
+                                <th>Purchase ID</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Deliveries Section -->
+            <div id="deliveriesSection" class="section">
+                <h2>All Deliveries</h2>
+                <div class="table-container">
+                    <table id="deliveriesTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Purity</th>
+                                <th>Quantity (g)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="usersSection" class="section">
+                <h2>All Users</h2>
+                <div class="table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>PAN Card</th>
+                                <th>Aadhaar</th>
+                                <th>KYC Status</th>
+                                <th>Registered</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- KYC Verification Section -->
+            <div id="kycSection" class="section">
+                <h2>KYC Verification Queue</h2>
+                <p class="section-description">Review and verify user KYC documents (PAN & Aadhaar)</p>
+                <div class="table-container">
+                    <table id="kycQueueTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>PAN Card</th>
+                                <th>Aadhaar</th>
+                                <th>Submitted</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

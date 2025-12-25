@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Shree Omji Saraf</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div>
+                <h2 style="font-family: 'Playfair Display', 'Grance', Georgia, serif; color: #681412; margin: 0;">Shree Omji Saraf</h2>
+                <p style="font-size: 0.75rem; color: #666; margin: 0;">Elegance & Craftsmanship</p>
+            </div>
+            <div class="nav-user">
+                <span id="userName"></span>
+                <button onclick="logout()" class="btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="sidebar">
+            <ul class="menu">
+                <li><a href="#" onclick="showSection('portfolio')" class="menu-item active">📊 My Portfolio</a></li>
+                <li><a href="#" onclick="showSection('purchase')" class="menu-item">🛒 Buy Gold/Silver</a></li>
+                <li><a href="#" onclick="showSection('payments')" class="menu-item">💳 Payment History</a></li>
+                <li><a href="#" onclick="showSection('deliveries')" class="menu-item">📦 My Deliveries</a></li>
+                <li><a href="#" onclick="showSection('profile')" class="menu-item">👤 My Profile</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <!-- Portfolio Section -->
+            <div id="portfolioSection" class="section active">
+                <h2>My Portfolio</h2>
+                <div class="price-cards">
+                    <div class="price-card" style="background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);">
+                        <h3>24K Gold</h3>
+                        <div class="price-value" id="gold24kTotal">0 g</div>
+                        <div id="gold24kValue" style="margin-top: 10px; font-size: 1.2rem; opacity: 0.9;">₹0.00</div>
+                    </div>
+                    <div class="price-card" style="background: linear-gradient(135deg, #c9a961 0%, #d4af37 100%);">
+                        <h3>22K Gold</h3>
+                        <div class="price-value" id="gold22kTotal">0 g</div>
+                        <div id="gold22kValue" style="margin-top: 10px; font-size: 1.2rem; opacity: 0.9;">₹0.00</div>
+                    </div>
+                    <div class="price-card" style="background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);">
+                        <h3>Silver</h3>
+                        <div class="price-value" id="silverTotal">0 g</div>
+                        <div id="silverValue" style="margin-top: 10px; font-size: 1.2rem; opacity: 0.9;">₹0.00</div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <h3>Purchase History</h3>
+                    <table id="portfolioTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Purity</th>
+                                <th>Quantity (g)</th>
+                                <th>Price/Gram</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Purchase Section -->
+            <div id="purchaseSection" class="section">
+                <h2>🛒 Buy Gold & Silver</h2>
+                <p style="color: #666; margin-bottom: 20px;">Purchase gold (22K/24K) or silver at live market prices</p>
+                <div class="price-display">
+                    <div class="price-item">
+                        <span>24K Gold:</span>
+                        <span id="price24k">₹0.00</span>
+                        <small style="display: block; color: #666; font-size: 0.8rem; margin-top: 5px;">Live Price</small>
+                    </div>
+                    <div class="price-item">
+                        <span>22K Gold:</span>
+                        <span id="price22k">₹0.00</span>
+                        <small style="display: block; color: #666; font-size: 0.8rem; margin-top: 5px;">Live Price</small>
+                    </div>
+                    <div class="price-item">
+                        <span>Silver:</span>
+                        <span id="priceSilver">₹0.00</span>
+                        <small style="display: block; color: #666; font-size: 0.8rem; margin-top: 5px;">Live Price</small>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <button onclick="loadPrices()" class="btn-secondary" style="padding: 8px 20px;">
+                        🔄 Refresh Prices
+                    </button>
+                </div>
+                <form class="purchase-form" onsubmit="handlePurchase(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="purchaseType" required onchange="updatePurityOptions()">
+                                <option value="">Select Type</option>
+                                <option value="gold">Gold</option>
+                                <option value="silver">Silver</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Purity</label>
+                            <select id="purchasePurity" required>
+                                <option value="">Select Purity</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity (grams)</label>
+                        <input type="number" id="purchaseQuantity" step="0.01" min="0.01" required oninput="calculateTotal()">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Amount</label>
+                        <input type="number" id="purchaseTotal" readonly>
+                        <div id="purchaseTotalDisplay" style="font-size: 1.2rem; font-weight: bold; color: #667eea; margin-top: 5px;"></div>
+                    </div>
+                    
+                    <!-- KYC Section - Will be shown/hidden based on user's KYC status -->
+                    <div id="kycVerifiedMessage" style="display: none; background: #d4edda; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #28a745;">
+                        <h3 style="margin-bottom: 10px; color: #155724;">✅ KYC Verified</h3>
+                        <p style="color: #155724; margin: 0;">Your KYC documents are verified. You can proceed with the purchase.</p>
+                    </div>
+                    
+                    <div id="kycRequiredSection" style="background: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ffc107;">
+                        <h3 style="margin-bottom: 15px; color: #856404;">📋 KYC Verification Required</h3>
+                        <p style="color: #856404; margin-bottom: 15px;">Please verify your KYC documents before making a purchase:</p>
+                        
+                        <div class="form-group">
+                            <label>PAN Card Number <span style="color: red;">*</span></label>
+                            <input type="text" id="purchasePAN" maxlength="10" placeholder="ABCDE1234F" 
+                                   style="text-transform: uppercase;" oninput="validatePurchasePAN(this)" required>
+                            <small style="color: #666; display: block; margin-top: 5px;">Format: ABCDE1234F (10 characters)</small>
+                            <span id="purchasePanError" style="color: #dc3545; font-size: 0.85rem; display: none;"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Aadhaar Card Number <span style="color: red;">*</span></label>
+                            <input type="text" id="purchaseAadhaar" maxlength="12" placeholder="123456789012" 
+                                   oninput="validatePurchaseAadhaar(this)" required>
+                            <small style="color: #666; display: block; margin-top: 5px;">12 digits only</small>
+                            <span id="purchaseAadhaarError" style="color: #dc3545; font-size: 0.85rem; display: none;"></span>
+                        </div>
+                        
+                        <div style="background: #d1ecf1; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                            <small style="color: #0c5460;">
+                                <strong>Note:</strong> Your KYC documents will be verified before processing the purchase. 
+                                Make sure the details match your registered information.
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Create Purchase</button>
+                </form>
+            </div>
+
+            <!-- Payments Section -->
+            <div id="paymentsSection" class="section">
+                <h2>Payment History</h2>
+                <div class="table-container">
+                    <table id="paymentsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Purchase ID</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Deliveries Section -->
+            <div id="deliveriesSection" class="section">
+                <h2>📦 My Deliveries</h2>
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <strong>ℹ️ How to Get Delivery:</strong>
+                    <ol style="margin: 10px 0; padding-left: 20px;">
+                        <li>Make sure your payment is completed</li>
+                        <li>Come to the shop</li>
+                        <li>Click "Get Delivery" button below</li>
+                        <li>Enter the OTP you receive (via SMS/Email)</li>
+                        <li>Complete delivery verification</li>
+                    </ol>
+                </div>
+                <div class="table-container">
+                    <h3 style="margin-bottom: 15px;">Ready for Pickup</h3>
+                    <table id="deliveriesTable">
+                        <thead>
+                            <tr>
+                                <th>Purchase Date</th>
+                                <th>Type</th>
+                                <th>Purity</th>
+                                <th>Quantity (g)</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="table-container" style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px;">Delivered Items</h3>
+                    <table id="deliveredTable">
+                        <thead>
+                            <tr>
+                                <th>Delivery Date</th>
+                                <th>Type</th>
+                                <th>Purity</th>
+                                <th>Quantity (g)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profileSection" class="section">
+                <h2>👤 My Profile</h2>
+                <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 20px; color: #333;">Personal Information</h3>
+                    <div id="profileInfo">
+                        <div style="margin-bottom: 15px;">
+                            <strong>Name:</strong> <span id="profileName">-</span>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Email:</strong> <span id="profileEmail">-</span>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Phone:</strong> <span id="profilePhone">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: #fff3cd; padding: 25px; border-radius: 10px; border-left: 4px solid #ffc107;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: #856404; margin: 0;">📋 KYC Documents</h3>
+                        <button id="completeKYCBtn" onclick="openKYCModal()" class="btn-secondary" style="display: none;">
+                            Complete KYC
+                        </button>
+                    </div>
+                    <div id="kycInfo">
+                        <div style="margin-bottom: 15px;">
+                            <strong>PAN Card Number:</strong> 
+                            <span id="profilePAN" style="font-family: monospace; background: #fff; padding: 5px 10px; border-radius: 5px; display: inline-block;">-</span>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Aadhaar Card Number:</strong> 
+                            <span id="profileAadhaar" style="font-family: monospace; background: #fff; padding: 5px 10px; border-radius: 5px; display: inline-block;">-</span>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <strong>KYC Status:</strong> 
+                            <span id="profileKYCStatus" class="status-badge">-</span>
+                        </div>
+                    </div>
+                    <div style="background: #d1ecf1; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                        <small style="color: #0c5460;">
+                            <strong>ℹ️ Note:</strong> Your KYC documents are required for all purchases. 
+                            Make sure the details you enter during purchase match your registered documents.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div id="otpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOTPModal()">&times;</span>
+            <h3>🔐 Verify OTP for Delivery</h3>
+            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <strong>📱 OTP Instructions:</strong>
+                <p style="margin: 10px 0 0 0;">An OTP has been sent to your registered phone/email. Enter it below to complete the delivery.</p>
+            </div>
+            <div id="otpDisplay" style="background: #d1ecf1; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 1.2rem; font-weight: bold; color: #0c5460;">
+                <div>Your OTP: <span id="otpValue"></span></div>
+                <small style="color: #666;">(For testing - remove in production)</small>
+            </div>
+            <form onsubmit="verifyOTP(event)">
+                <div class="form-group">
+                    <label>Enter OTP (6 digits)</label>
+                    <input type="text" id="otpInput" maxlength="6" pattern="[0-9]{6}" required 
+                           placeholder="000000" style="text-align: center; font-size: 1.5rem; letter-spacing: 5px;">
+                    <small style="color: #666; display: block; margin-top: 5px;">Enter the 6-digit OTP you received</small>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                    ✅ Verify & Complete Delivery
+                </button>
+                <button type="button" onclick="closeOTPModal()" class="btn-secondary" style="width: 100%; margin-top: 10px;">
+                    Cancel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- KYC Modal -->
+    <div id="kycModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeKYCModal()">&times;</span>
+            <h3>📋 Complete KYC Verification</h3>
+            <p style="color: #666; margin-bottom: 20px;">Enter your PAN and Aadhaar card numbers. These documents will be verified by our admin team.</p>
+            <form onsubmit="submitKYC(event)">
+                <div class="form-group">
+                    <label>PAN Card Number <span style="color: red;">*</span></label>
+                    <input type="text" id="kycPAN" maxlength="10" placeholder="ABCDE1234F" 
+                           style="text-transform: uppercase;" oninput="validateKYCPAN(this)" required>
+                    <small style="color: #666; display: block; margin-top: 5px;">Format: ABCDE1234F (10 characters)</small>
+                    <span id="kycPanError" style="color: #dc3545; font-size: 0.85rem; display: none;"></span>
+                </div>
+                <div class="form-group">
+                    <label>Aadhaar Card Number <span style="color: red;">*</span></label>
+                    <input type="text" id="kycAadhaar" maxlength="12" placeholder="123456789012" 
+                           oninput="validateKYCAadhaar(this)" required>
+                    <small style="color: #666; display: block; margin-top: 5px;">12 digits only, cannot start with 0 or 1</small>
+                    <span id="kycAadhaarError" style="color: #dc3545; font-size: 0.85rem; display: none;"></span>
+                </div>
+                <div style="background: #d1ecf1; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                    <small style="color: #0c5460;">
+                        <strong>ℹ️ Note:</strong> Your KYC documents will be reviewed by our admin team. 
+                        You'll be notified once verification is complete.
+                    </small>
+                </div>
+                <button type="submit" class="btn-primary" id="submitKYCBtn">Submit KYC</button>
+                <button type="button" onclick="closeKYCModal()" class="btn-secondary" style="margin-top: 10px;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+    <script src="/js/dashboard.js"></script>
+    <script>
+        // PAN Card Validation for Purchase
+        function validatePurchasePAN(input) {
+            const pan = input.value.toUpperCase().replace(/\s/g, '');
+            input.value = pan;
+            const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+            const errorEl = document.getElementById('purchasePanError');
+            
+            if (pan.length === 10) {
+                if (panRegex.test(pan)) {
+                    errorEl.style.display = 'none';
+                    input.style.borderColor = '#28a745';
+                    return true;
+                } else {
+                    errorEl.textContent = 'Invalid PAN format. Use: ABCDE1234F';
+                    errorEl.style.display = 'block';
+                    input.style.borderColor = '#dc3545';
+                    return false;
+                }
+            } else if (pan.length > 0) {
+                errorEl.textContent = 'PAN must be 10 characters';
+                errorEl.style.display = 'block';
+                input.style.borderColor = '#dc3545';
+                return false;
+            } else {
+                errorEl.style.display = 'none';
+                input.style.borderColor = '#e0e0e0';
+                return false;
+            }
+        }
+        
+        // Aadhaar Card Validation for Purchase
+        function validatePurchaseAadhaar(input) {
+            const aadhaar = input.value.replace(/\s/g, '');
+            input.value = aadhaar;
+            const aadhaarRegex = /^[2-9]{1}[0-9]{11}$/;
+            const errorEl = document.getElementById('purchaseAadhaarError');
+            
+            if (aadhaar.length === 12) {
+                if (/^\d{12}$/.test(aadhaar)) {
+                    if (aadhaarRegex.test(aadhaar)) {
+                        errorEl.style.display = 'none';
+                        input.style.borderColor = '#28a745';
+                        return true;
+                    } else {
+                        errorEl.textContent = 'Aadhaar cannot start with 0 or 1';
+                        errorEl.style.display = 'block';
+                        input.style.borderColor = '#dc3545';
+                        return false;
+                    }
+                } else {
+                    errorEl.textContent = 'Aadhaar must contain only digits';
+                    errorEl.style.display = 'block';
+                    input.style.borderColor = '#dc3545';
+                    return false;
+                }
+            } else if (aadhaar.length > 0) {
+                errorEl.textContent = 'Aadhaar must be 12 digits';
+                errorEl.style.display = 'block';
+                input.style.borderColor = '#dc3545';
+                return false;
+            } else {
+                errorEl.style.display = 'none';
+                input.style.borderColor = '#e0e0e0';
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

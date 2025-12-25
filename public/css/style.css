@@ -1,0 +1,542 @@
+/* Grance Font - Add @font-face declarations here when you have the font files */
+/* Place font files in: public/fonts/ */
+/*
+@font-face {
+  font-family: 'Grance';
+  src: url('/fonts/Grance-Regular.woff2') format('woff2'),
+       url('/fonts/Grance-Regular.woff') format('woff'),
+       url('/fonts/Grance-Regular.otf') format('opentype'),
+       url('/fonts/Grance-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Grance';
+  src: url('/fonts/Grance-Medium.woff2') format('woff2'),
+       url('/fonts/Grance-Medium.woff') format('woff'),
+       url('/fonts/Grance-Medium.otf') format('opentype'),
+       url('/fonts/Grance-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Grance';
+  src: url('/fonts/Grance-SemiBold.woff2') format('woff2'),
+       url('/fonts/Grance-SemiBold.woff') format('woff'),
+       url('/fonts/Grance-SemiBold.otf') format('opentype'),
+       url('/fonts/Grance-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Grance';
+  src: url('/fonts/Grance-Bold.woff2') format('woff2'),
+       url('/fonts/Grance-Bold.woff') format('woff'),
+       url('/fonts/Grance-Bold.otf') format('opentype'),
+       url('/fonts/Grance-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* Fallback font until Grance is added */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Grance', 'Playfair Display', Georgia, serif;
+}
+
+body {
+    font-family: 'Grance', 'Playfair Display', Georgia, serif;
+    background: linear-gradient(135deg, #D5BAA7 0%, #E79A66 20%, #D5BAA7 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Auth Pages */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-box {
+    background: linear-gradient(135deg, #ffffff 0%, #D5BAA7 100%);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(104, 20, 18, 0.3);
+    border: 2px solid #E79A66;
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #681412;
+    font-family: 'Playfair Display', 'Grance', Georgia, serif;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #666;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    color: #681412;
+    border-bottom-color: #681412;
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #681412;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: #7a1a18;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(122, 26, 24, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    background: #681412;
+    box-shadow: 0 6px 20px rgba(122, 26, 24, 0.5);
+}
+
+.btn-secondary {
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #D5BAA7 0%, #E79A66 100%);
+    color: #681412;
+    border: 2px solid #92422B;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #E79A66 0%, #92422B 100%);
+    color: white;
+    border-color: #681412;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    display: none;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    display: block;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    display: block;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, #ffffff 0%, #D5BAA7 100%);
+    box-shadow: 0 2px 10px rgba(104, 20, 18, 0.2);
+    border-bottom: 2px solid #E79A66;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(135deg, #ffffff 0%, #D5BAA7 100%);
+    border-radius: 10px;
+    padding: 20px;
+    height: fit-content;
+    box-shadow: 0 2px 10px rgba(104, 20, 18, 0.2);
+    border: 1px solid #E79A66;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu-item {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #666;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: linear-gradient(135deg, #681412 0%, #92422B 50%, #E79A66 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(104, 20, 18, 0.3);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    background: linear-gradient(135deg, #ffffff 0%, #D5BAA7 100%);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(104, 20, 18, 0.2);
+    border: 1px solid #E79A66;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    margin: 0 4px;
+}
+
+.section h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Price Cards */
+.price-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.price-card {
+    background: linear-gradient(135deg, #681412 0%, #92422B 50%, #E79A66 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(104, 20, 18, 0.4);
+    border: 2px solid #D5BAA7;
+}
+
+.price-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.price-value {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.price-display {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.price-item:last-child {
+    border-bottom: none;
+}
+
+.price-item span:last-child {
+    font-weight: bold;
+    background: linear-gradient(135deg, #681412 0%, #92422B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.2rem;
+}
+
+/* Forms */
+.purchase-form {
+    max-width: 600px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead {
+    background: linear-gradient(135deg, #681412 0%, #92422B 50%, #E79A66 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(104, 20, 18, 0.3);
+}
+
+table th,
+table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-paid {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-delivered {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-select {
+    padding: 6px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.status-select:focus {
+    outline: none;
+    border-color: #681412;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #681412 0%, #92422B 50%, #E79A66 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(104, 20, 18, 0.4);
+    border: 2px solid #D5BAA7;
+}
+
+.stat-card h3 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal {
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+}
+
+.close:hover {
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
